@@ -1,0 +1,81 @@
+titulo: Davi vence o gigante
+formato: 9x16
+voz: pt-BR-AntonioNeural
+ritmo: "+0%"
+
+novos_personagens:
+  davi: {base: kid, pele: b, cabelo: cacheado, cor_cabelo: "#7a3f1c", camisa: "#d9c39a", calca: "#8a6a48", sapato: "#6a4a2c", tunica: false}
+  golias: {base: dad, pele: c, camisa: "#8a6a3a", casaco: "#6a3a2a", calca: "#4a3a30", sapato: "#4a2e1c", cabelo: curto, cor_cabelo: "#1e1410", barba_cheia: true, oculos: false, gravata: false}
+  saul: {base: dad, pele: b, camisa: "#7a2f4a", casaco: "#c9a23a", calca: "#4a2a3a", cabelo: longo, cor_cabelo: "#3a2418", tunica: true, barba_cheia: true, oculos: false, gravata: false}
+
+cenas:
+  - cenario: vale
+    clima: entardecer
+    narracao: No vale de Elá, o exército de Israel tremia de medo diante de um guerreiro enorme.
+    personagens:
+      - {quem: golias, x: 540, escala: 2.2, pose: cintura, expressao: bravo, capacete: true, lanca: true}
+    elementos:
+      - {tipo: titulo, em: 0.4, texto: "DAVI VENCE O GIGANTE", x: 540, y: 220}
+      - {tipo: nome, em: 1.4, titulo: "1 Samuel 17", x: 540, y: 1680}
+
+  - cenario: vale
+    clima: dia
+    narracao: Seu nome era Golias. Durante quarenta dias, ele desafiou o povo, e ninguém teve coragem de enfrentá-lo.
+    personagens:
+      - {quem: golias, x: 600, escala: 2.2, pose: apontando, expressao: bravo, capacete: true, lanca: true, virado: true}
+    elementos:
+      - {tipo: balao, quem: golias, em: "40%", ate: "95%", texto: "Quem vai lutar comigo?", x: 320, y: 420}
+
+  - cenario: vale
+    clima: dia
+    narracao: Até que Davi, um jovem pastor, disse ao rei Saul que Deus estaria com ele na batalha.
+    personagens:
+      - {quem: davi, x: 300, escala: 1.6, pose: apresentando, expressao: feliz, falando: [["35%", "90%"]]}
+      - {quem: saul, x: 760, expressao: preocupado, virado: true}
+    elementos:
+      - {tipo: nome, em: "15%", titulo: "DAVI", sub: "o pastor", x: 300, y: 800}
+      - {tipo: nome, em: "45%", titulo: "REI SAUL", x: 760, y: 600}
+
+  - cenario: vale
+    clima: dourado
+    narracao: Ele não quis armadura nem espada. Levou seu cajado, sua funda e cinco pedras lisas do riacho.
+    personagens:
+      - {quem: davi, x: 540, escala: 2.0, pose: segurando, expressao: esperto}
+    elementos:
+      - {tipo: cartao, em: "35%", titulo: "Davi levou", linhas: ["Cajado", "Funda", "5 pedras lisas"], x: 540, y: 450}
+
+  - cenario: vale
+    clima: entardecer
+    narracao: Golias zombou dele. Mas Davi respondeu que vinha em nome do Senhor.
+    personagens:
+      - {quem: davi, x: 240, escala: 1.5, pose: apontando, expressao: bravo, falando: [["50%", "95%"]]}
+      - {quem: golias, x: 790, escala: 2.0, pose: cintura, expressao: esperto, capacete: true, virado: true}
+    elementos:
+      - {tipo: balao, quem: golias, em: "5%", ate: "45%", texto: "Um menino?!", x: 650, y: 330}
+      - {tipo: balao, quem: davi, em: "55%", ate: "98%", texto: "Venho em nome do Senhor!", x: 370, y: 640}
+
+  - cenario: vale
+    clima: entardecer
+    narracao: Então Davi correu, girou a funda e lançou a pedra.
+    duracao: 4.5
+    pedra: {em: "72%", ate: "94%", de: [330, 900], para: [780, 545]}
+    personagens:
+      - {quem: davi, x: 240, escala: 1.5, pose: bracos_para_cima, expressao: bravo, funda: true}
+      - {quem: golias, x: 790, escala: 2.0, expressao: esperto, capacete: true, lanca: true, virado: true}
+
+  - cenario: vale
+    clima: dourado
+    narracao: A pedra acertou a testa do gigante, e Golias caiu com o rosto em terra.
+    duracao: 5
+    personagens:
+      - {quem: golias, x: 1000, escala: 1.65, expressao: surpreso, capacete: true, cair: "35%"}
+    elementos:
+      - {tipo: carimbo, em: "60%", texto: "CAIU!", x: 540, y: 700}
+
+  - cenario: vale
+    clima: dourado
+    narracao: Naquele dia, todos viram que a coragem de quem confia em Deus vale mais que o tamanho do inimigo.
+    personagens:
+      - {quem: davi, x: 540, escala: 2.1, pose: bracos_para_cima, expressao: feliz}
+    elementos:
+      - {tipo: titulo, em: "45%", texto: "CONFIE E NÃO TEMA", x: 540, y: 420}

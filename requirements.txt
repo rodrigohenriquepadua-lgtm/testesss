@@ -1,0 +1,5 @@
+pycairo>=1.26
+numpy>=1.26
+Pillow>=10
+PyYAML>=6
+edge-tts>=7,<8

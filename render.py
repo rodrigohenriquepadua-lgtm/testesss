@@ -35,7 +35,7 @@ ICONES = {'dinheiro': 'money', 'saco': 'bag', 'casa': 'house', 'coracao': 'heart
           'engrenagem': 'gear', 'livro': 'book', 'cadeado': 'lock', 'acordo': 'handshake'}
 FORMATOS = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 LARG, ALT = 1920, 1080
-CENARIOS = ['lago', 'praia', 'velho_oeste', 'acampamento', 'silhueta', 'sala', 'escritorio', 'rua', 'jantar', 'palco', 'telhado', 'liso']
+CENARIOS = ['vale', 'lago', 'praia', 'velho_oeste', 'acampamento', 'silhueta', 'sala', 'escritorio', 'rua', 'jantar', 'palco', 'telhado', 'liso']
 ELEMENTOS = {
     # tipo: (obrigatórios, opcionais, som)
     'nome':     (['titulo', 'x', 'y'], ['sub'], 'pop'),
@@ -48,8 +48,8 @@ ELEMENTOS = {
     'cartao':   (['titulo', 'linhas', 'x', 'y'], ['ate'], 'paper'),
     'estrelas': (['titulo', 'x', 'y'], ['nota'], 'ding'),
 }
-CHAVES_CENA = {'cenario', 'clima', 'narracao', 'duracao', 'personagens', 'elementos', 'placas', 'cavaleiros', 'zoom', 'barcos', 'rede'}
-CHAVES_PERSONAGEM = {'id', 'quem', 'x', 'y', 'escala', 'pose', 'expressao', 'virado', 'falando', 'gestos', 'expressoes'}
+CHAVES_CENA = {'cenario', 'clima', 'narracao', 'duracao', 'personagens', 'elementos', 'placas', 'cavaleiros', 'zoom', 'barcos', 'rede', 'pedra'}
+CHAVES_PERSONAGEM = {'id', 'quem', 'x', 'y', 'escala', 'pose', 'expressao', 'virado', 'falando', 'gestos', 'expressoes', 'capacete', 'lanca', 'funda', 'cair'}
 CHAVES_NOVO = {'base', 'pele', 'cabelo', 'cor_cabelo', 'camisa', 'casaco', 'calca', 'sapato', 'chapeu', 'faixa',
                'lenco', 'gravata', 'bigode', 'barba', 'oculos', 'coldre', 'estrela', 'vestido', 'tunica', 'barba_cheia', 'feminino', 'crianca', 'gordo'}
 
@@ -235,6 +235,7 @@ def interior(c, t, m, cena):
 def fundo(c, t, cena):
     m = MOODS[CLIMAS[cena.get('clima', 'entardecer')]]
     nome = cena['cenario']
+    if nome == 'vale': vale(c, t, m); return
     if nome in ('lago', 'praia'): lago(c, t, m, cena); return
     if LARG < ALT:
         c.set_source_rgba(*hexc({'sala': 'a58a70', 'escritorio': '949da3', 'jantar': '93705a', 'palco': '241a2a'}.get(nome, m['sky'][0]))); c.paint()
@@ -326,6 +327,50 @@ def rede(c, t, lt, r):
         peixe(c, x + (i - 2.5)*85 + fase*50, y - math.sin(fase*math.pi)*170, 0.9, -1.1 + fase*2.2)
 
 
+def vale(c, t, m):
+    hz = ALT*0.62
+    g = cairo.LinearGradient(0, 0, 0, hz)
+    for pos, cor in zip((0, 0.6, 1), m['sky']): g.add_color_stop_rgba(pos, *hexc(cor))
+    c.set_source(g); c.paint()
+    sun(c, LARG*0.5, ALT*0.2, 70, m, m is MOODS['night'])
+    for cor, base, alt, fase in ((m['far'], hz, 320, 0.0), (m['near'], hz + 60, 190, 2.0)):
+        c.move_to(-300, base + 200)
+        for i in range(-3, 16): c.line_to(i*LARG/12, base - alt*(0.6 + 0.4*math.sin(i*1.1 + fase)))
+        c.line_to(LARG + 300, base + 200); c.close_path(); c.set_source_rgba(*hexc(cor)); c.fill()
+    chao(c, 'd09a66', '8a5a3a', ALT*0.69)
+    for i in range(60):
+        c.save(); c.translate((i*197) % LARG, ALT*0.71 + (i*89) % int(ALT*0.28)); c.scale(1.6, 1)
+        c.arc(0, 0, 4 + i % 5, 0, 6.3); fs(c, hexc('a8795a'), 2); c.restore()
+
+
+def adereco(c, t, p):
+    """Desenhado nas coordenadas do personagem (pés em 0,0)."""
+    if p.get('capacete'):
+        c.move_to(-58, -492); c.curve_to(-58, -570, 58, -570, 58, -492); c.close_path(); fs(c, hexc('b98a3a'), 3)
+        rrect(c, -64, -498, 128, 14, 6); fs(c, hexc('d6a94c'), 3)
+        c.move_to(-6, -548); c.curve_to(-20, -610, 40, -610, 50, -560); c.curve_to(30, -575, 10, -570, -6, -548)
+        c.close_path(); fs(c, hexc('a8362e'), 3)
+    if p.get('lanca'):
+        x = -150 if p.get('virado') else 150
+        rrect(c, x - 6, -600, 12, 600, 4); fs(c, hexc('7a5232'), 3)
+        poly(c, [(x, -690), (x - 22, -610), (x, -592), (x + 22, -610)]); fs(c, hexc('b8c0c8'), 3)
+    if p.get('funda'):
+        ang = t*14; hx, hy = 30, -380
+        px, py = hx + 95*math.cos(ang), hy + 40*math.sin(ang)
+        c.move_to(hx, hy); c.line_to(px, py); stroke(c, 5, (0.35, 0.22, 0.12))
+        c.arc(px, py, 14, 0, 6.3); fs(c, hexc('8a8a92'), 3)
+
+
+def pedra(c, lt, dur, d):
+    t0, t1 = tempo(d['em'], dur), tempo(d['ate'], dur)
+    if not t0 <= lt <= t1: return
+    k = (lt - t0)/(t1 - t0)
+    for i, a in ((3, 0.15), (2, 0.3), (1, 0.55), (0, 1.0)):
+        q = max(0, k - i*0.05)
+        c.arc(lerp(d['de'][0], d['para'][0], q), lerp(d['de'][1], d['para'][1], q) - math.sin(q*math.pi)*90, 22, 0, 6.3)
+        c.set_source_rgba(0.55, 0.55, 0.6, a); c.fill()
+
+
 # ------------------------------------------------------------------ personagens e elementos
 def pe(): return 1500 if LARG < ALT else 1035
 def escala_padrao(): return 1.6 if LARG < ALT else 1.25
@@ -337,8 +382,13 @@ def altura_cabeca(p):
 
 
 def desenhar_personagem(c, p, t, lt, dur, i, falas):
-    c.save(); c.translate(p['x'], p.get('y', pe())); s = p.get('escala', escala_padrao()); c.scale(s, s)
-    c.save(); c.scale(1, 0.16); c.arc(0, 0, 110, 0, 6.3); c.set_source_rgba(0, 0, 0, 0.22); c.fill(); c.restore()
+    c.save(); c.translate(p['x'], p.get('y', pe())); s = p.get('escala', escala_padrao())
+    if 'cair' not in p:
+        c.save(); c.scale(s, s*0.16); c.arc(0, 0, 110, 0, 6.3); c.set_source_rgba(0, 0, 0, 0.22); c.fill(); c.restore()
+    else:
+        k = clamp((lt - tempo(p['cair'], dur))/0.9)**2
+        c.translate(0, -70*s*k); c.rotate((-1 if p['x'] >= LARG/2 else 1)*k*math.pi/2)
+    c.scale(s, s)
     pose, destino, k = POSES_PT[p.get('pose', 'parado')], None, 0
     for quando, nova in sorted(((tempo(a, dur), b) for a, b in p.get('gestos') or [])):
         if lt >= quando:
@@ -353,6 +403,7 @@ def desenhar_personagem(c, p, t, lt, dur, i, falas):
         EXPR['_fala'] = dict(EXPR[ex], mouth_o=True); ex = '_fala'
     pisca = ((t + i*1.37) % 3.6) < 0.13
     character(c, p['quem'], t, pose, ex, pisca, p.get('virado', False), destino, k, i)
+    adereco(c, t, p)
     c.restore()
 
 
@@ -422,6 +473,7 @@ def quadro(cenas, t, total, escala):
         falas = [janela(e, dur) for e in elementos if e['tipo'] == 'balao' and e['quem'] == pid and not e.get('pensamento')]
         falas = [(a, min(b, a + 1.6)) for a, b in falas]
         desenhar_personagem(c, p, t, lt, dur, i*3 + 1, falas)
+    if cena.get('pedra'): pedra(c, lt, dur, cena['pedra'])
     frente(c, t, lt, cena)
     c.restore()
     cor = MOODS[CLIMAS[cena.get('clima', 'entardecer')]]['dust']
@@ -477,6 +529,11 @@ def mixar(cenas, vozes, total, pasta, destino):
         if i: por(cena['t0'] - 0.2, som('whoosh'), 0.45)
         for e in cena.get('elementos') or []:
             por(cena['t0'] + janela(e, dur)[0], som(ELEMENTOS[e['tipo']][2]), 0.45)
+        if cena.get('pedra'):
+            por(cena['t0'] + tempo(cena['pedra']['em'], dur), som('whoosh'), 0.8)
+            por(cena['t0'] + tempo(cena['pedra']['ate'], dur), som('thud'), 0.8)
+        for p in cena.get('personagens') or []:
+            if 'cair' in p: por(cena['t0'] + tempo(p['cair'], dur) + 0.9, som('boom'), 0.9)
         if vozes[i] is not None: por(cena['t0'] + 0.25, vozes[i])
     musica = next((pasta / f for f in ('musica.mp3', 'musica.wav', 'musica.m4a') if (pasta / f).exists()), None)
     if musica:

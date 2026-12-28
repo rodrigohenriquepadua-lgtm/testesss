@@ -1,0 +1,117 @@
+titulo: A pesca maravilhosa
+formato: 9x16
+voz: pt-BR-AntonioNeural
+ritmo: "+0%"
+
+novos_personagens:
+  jesus: {base: you, pele: b, cabelo: longo, cor_cabelo: "#4a2c1c", camisa: "#f1e9d8", casaco: "#a8423a", calca: "#d8cdb8", sapato: "#8a6038", tunica: true, barba_cheia: true}
+  simao: {base: dad, pele: b, cabelo: cacheado, cor_cabelo: "#5a4a40", camisa: "#4f6f7a", calca: "#6a5a48", sapato: "#6a4a2c", tunica: true, barba_cheia: true, bigode: false}
+  joao: {base: you, pele: a, cabelo: curto, cor_cabelo: "#3a2418", camisa: "#8a7a4a", casaco: false, calca: "#5a4a3a", sapato: "#6a4a2c", tunica: true, barba: false}
+  mulher: {base: mom, camisa: "#7a5a8a", calca: "#5a4a6a", tunica: true}
+  anciao: {base: dad, camisa: "#8a6a4a", cabelo: careca, tunica: true, barba_cheia: true}
+
+cenas:
+  - cenario: praia
+    clima: dourado
+    narracao: À beira do lago de Genesaré, uma multidão se apertava para ouvir Jesus.
+    personagens:
+      - {quem: mulher, x: 190, y: 1420, escala: 1.15, expressao: feliz}
+      - {quem: anciao, x: 900, y: 1430, escala: 1.15, virado: true}
+      - {quem: jesus, x: 540, y: 1560, pose: apresentando, expressao: feliz}
+    elementos:
+      - {tipo: titulo, em: 0.4, texto: "A PESCA MARAVILHOSA", x: 540, y: 330}
+      - {tipo: nome, em: 1.4, titulo: "Lucas 5, 1-11", x: 540, y: 440}
+
+  - cenario: lago
+    clima: dia
+    narracao: Ele subiu no barco de Simão, afastou-se um pouco da margem e dali ensinou o povo.
+    barcos: [{x: 540, y: 1530}]
+    personagens:
+      - {quem: simao, x: 300, pose: parado, expressao: neutro}
+      - {quem: jesus, x: 740, pose: apresentando, expressao: feliz, falando: [["10%", "90%"]]}
+    elementos:
+      - {tipo: nome, em: "20%", titulo: "SIMÃO", sub: "o pescador", x: 280, y: 500}
+
+  - cenario: lago
+    clima: dia
+    narracao: Quando terminou, disse a Simão que avançasse para águas mais fundas e lançasse as redes.
+    barcos: [{x: 540, y: 1530}]
+    personagens:
+      - {quem: simao, x: 320, expressao: preocupado}
+      - {quem: jesus, x: 750, pose: apontando, expressao: feliz, virado: true}
+    elementos:
+      - {tipo: balao, quem: jesus, em: "30%", ate: "98%", texto: "Lancem as redes!", x: 700, y: 480}
+
+  - cenario: lago
+    clima: noite
+    narracao: Mestre, respondeu Simão, trabalhamos a noite inteira e não pegamos nada.
+    barcos: [{x: 540, y: 1530}]
+    rede: {x: 540, y: 1625, peixes: 0}
+    personagens:
+      - {quem: simao, x: 370, pose: duvida, expressao: triste, falando: [[0.3, "90%"]]}
+      - {quem: joao, x: 740, pose: triste, expressao: triste}
+    elementos:
+      - {tipo: legenda, em: "35%", texto: "A noite inteira... e nada", y: 420}
+
+  - cenario: lago
+    clima: entardecer
+    narracao: Mas, porque o senhor está pedindo, eu vou lançar as redes.
+    barcos: [{x: 540, y: 1530}]
+    rede: {x: 540, y: 1625, peixes: 0}
+    personagens:
+      - {quem: simao, x: 320, pose: segurando, expressao: neutro, falando: [[0.3, "90%"]]}
+      - {quem: jesus, x: 750, expressao: feliz}
+
+  - cenario: lago
+    clima: dia
+    narracao: E apanharam tantos peixes que as redes começavam a se romper!
+    duracao: 5
+    barcos: [{x: 540, y: 1470}]
+    rede: {x: 540, y: 1500, peixes: 48}
+    personagens:
+      - {quem: simao, x: 320, y: 1440, pose: bracos_para_cima, expressao: surpreso}
+      - {quem: joao, x: 750, y: 1440, pose: segurando, expressao: surpreso}
+    elementos:
+      - {tipo: titulo, em: "35%", texto: "REDES CHEIAS!", x: 540, y: 400}
+
+  - cenario: lago
+    clima: dourado
+    narracao: Chamaram os companheiros, e encheram os dois barcos, a ponto de quase afundarem.
+    barcos: [{x: 700, y: 1240, escala: 0.55}, {x: 450, y: 1560}]
+    rede: {x: 450, y: 1600, peixes: 40}
+    personagens:
+      - {quem: joao, x: 700, y: 1210, escala: 0.9, pose: acenando, expressao: surpreso}
+      - {quem: simao, x: 320, y: 1540, pose: apontando, expressao: surpreso}
+
+  - cenario: lago
+    clima: entardecer
+    narracao: Espantado, Simão se prostrou diante de Jesus e pediu que se afastasse dele, pois era um pecador.
+    barcos: [{x: 540, y: 1530}]
+    personagens:
+      - {quem: simao, x: 330, y: 1590, pose: segurando, expressao: triste}
+      - {quem: jesus, x: 720, expressao: neutro, virado: true}
+    elementos:
+      - {tipo: balao, quem: simao, em: "45%", ate: "98%", texto: "Sou um pecador, Senhor.", x: 360, y: 620}
+
+  - cenario: lago
+    clima: dourado
+    narracao: "Jesus respondeu: não tenha medo. De agora em diante, você será pescador de homens."
+    barcos: [{x: 540, y: 1530}]
+    personagens:
+      - {quem: simao, x: 320, expressao: surpreso, expressoes: [["60%", feliz]]}
+      - {quem: jesus, x: 740, pose: apresentando, expressao: feliz, virado: true}
+    elementos:
+      - {tipo: balao, quem: jesus, em: "20%", ate: "55%", texto: "Não tenha medo.", x: 700, y: 480}
+      - {tipo: titulo, em: "65%", texto: "PESCADOR DE HOMENS", x: 540, y: 360}
+
+  - cenario: praia
+    clima: entardecer
+    narracao: Então levaram os barcos para a praia, deixaram tudo e o seguiram.
+    duracao: 5.5
+    barcos: [{x: 190, y: 1320, escala: 0.4, atras: true}, {x: 900, y: 1300, escala: 0.35, atras: true}]
+    personagens:
+      - {quem: joao, x: 830, y: 1500, escala: 1.3, expressao: feliz}
+      - {quem: simao, x: 260, y: 1530, escala: 1.4, expressao: feliz}
+      - {quem: jesus, x: 540, y: 1600, pose: acenando, expressao: feliz}
+    elementos:
+      - {tipo: legenda, em: "50%", texto: "Deixaram tudo e o seguiram"}

@@ -1,0 +1,73 @@
+name: Renderizar vídeo
+
+on:
+  workflow_dispatch:
+    inputs:
+      historia:
+        description: Nome da pasta em historias/
+        default: pesca-maravilhosa
+        required: true
+      qualidade:
+        description: Qualidade
+        type: choice
+        options: [final, previa]
+        default: final
+  push:
+    paths:
+      - 'historias/**'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instalar dependências
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2-dev pkg-config fontconfig
+          pip install -r requirements.txt
+          mkdir -p ~/.local/share/fonts
+          cp fonts/*.ttf ~/.local/share/fonts/
+          fc-cache -f
+
+      - name: Renderizar
+        env:
+          HISTORIA: ${{ inputs.historia }}
+          QUALIDADE: ${{ inputs.qualidade }}
+          ANTES: ${{ github.event.before }}
+        run: |
+          if [ -n "$HISTORIA" ]; then
+            lista="$HISTORIA"
+          else
+            # push: só as histórias que mudaram
+            mudou=$(git diff --name-only "$ANTES" "$GITHUB_SHA" -- historias/ 2>/dev/null) \
+              || mudou=$(git ls-files historias/)
+            lista=$(echo "$mudou" | cut -d/ -f2 | sort -u)
+          fi
+          opc=""
+          [ "$QUALIDADE" = "previa" ] && opc="--previa"
+          for h in $lista; do
+            [ -f "historias/$h/cenas.yaml" ] || continue
+            python render.py "$h" $opc
+          done
+
+      - name: Guardar o vídeo
+        uses: actions/upload-artifact@v7
+        with:
+          name: video-${{ github.run_number }}
+          path: |
+            saida/**/*.mp4
+            saida/**/contato.jpg
+          if-no-files-found: error

@@ -1,77 +1,93 @@
-titulo: A arca de Noe
+titulo: A torre de Babel
 formato: 9x16
 voz: pt-BR-AntonioNeural
-ritmo: "-5%"
+ritmo: "+0%"
+pausa: 0.15
 
 novos_personagens:
-  noe: {base: dad, pele: b, cabelo: longo, cor_cabelo: "#d5d0c8", camisa: "#8a6a48", casaco: "#5a6a4a", sapato: "#6a4a2c", tunica: true, barba_cheia: true, oculos: false, gravata: false}
+  ana: {base: mom, pele: b, camisa: "#8a4a5a", calca: "#5a3a4a", tunica: true}
+  beto: {base: dad, pele: c, cabelo: curto, camisa: "#3f6a7a", casaco: false, tunica: true, barba_cheia: true, oculos: false, gravata: false}
+  caio: {base: dad, pele: a, cabelo: cacheado, camisa: "#7a7a3a", casaco: false, tunica: true, barba_cheia: false, oculos: false, gravata: false}
 
 cenas:
-  - cenario: arca
-    fase: 1
-    narracao: "O mundo que Deus criou ficou cheio de violência e maldade. E isso entristeceu o seu coração."
-    elementos:
-      - {tipo: titulo, em: 0.4, texto: "O MUNDO MUDOU", x: 540, y: 300}
-
-  - cenario: arca
-    fase: 1
-    narracao: "Mas havia um homem justo, chamado Noé. E Deus lhe disse: construa uma arca, porque virá um grande dilúvio."
-    chamado: {x: 540, y: 560, em: "35%"}
+  - cenario: babel
+    narracao: Imagine um mundo onde todos falam a mesma língua.
     personagens:
-      - {quem: noe, x: 540, y: 1780, escala: 1.25, expressao: surpreso}
+      - {quem: ana, x: 320, y: 1700, expressao: feliz}
+      - {quem: beto, x: 760, y: 1700, expressao: feliz, virado: true}
     elementos:
-      - {tipo: titulo, em: 0.4, texto: "NOÉ", x: 540, y: 300}
+      - {tipo: titulo, em: 0.2, texto: "UMA SÓ LÍNGUA", x: 540, y: 330}
 
-  - cenario: arca
-    fase: 2
-    narracao: "Noé não viu nenhuma nuvem, mas acreditou. Com sua família, construiu a arca, exatamente como Deus mandou."
+  - cenario: babel
+    narracao: Você pode conversar com qualquer pessoa, de qualquer lugar, e todo mundo entende.
     personagens:
-      - {quem: noe, x: 180, y: 1780, escala: 1.25, pose: apontando, expressao: feliz}
+      - {quem: ana, x: 320, y: 1700, pose: acenando, expressao: feliz}
+      - {quem: beto, x: 760, y: 1700, pose: apresentando, expressao: feliz, virado: true}
     elementos:
-      - {tipo: titulo, em: 0.4, texto: "A ARCA", x: 540, y: 300}
+      - {tipo: balao, quem: ana, em: "10%", ate: "99%", texto: "Bom dia!", x: 340, y: 820}
+      - {tipo: balao, quem: beto, em: "50%", ate: "99%", texto: "Bom dia, amiga!", x: 740, y: 760}
 
-  - cenario: arca
+  - cenario: babel
+    fase: 1
+    surge: true
+    narracao: Então todos se juntaram e começaram a construir uma torre.
+    personagens:
+      - {quem: beto, x: 220, y: 1720, pose: apontando, expressao: feliz}
+      - {quem: caio, x: 560, y: 1780, pose: segurando}
+      - {quem: ana, x: 880, y: 1720, pose: bracos_para_cima, expressao: feliz, virado: true}
+
+  - cenario: babel
     fase: 3
-    narracao: "Então vieram os animais, aos pares, macho e fêmea. E todos entraram na arca."
-    elementos:
-      - {tipo: titulo, em: 0.4, texto: "DE DOIS EM DOIS", x: 540, y: 300}
-
-  - cenario: arca
-    fase: 4
-    narracao: "Deus fechou a porta. E a chuva começou a cair."
-    elementos:
-      - {tipo: titulo, em: 0.4, texto: "A CHUVA", x: 540, y: 300}
-
-  - cenario: arca
-    fase: 5
-    narracao: "Choveu quarenta dias e quarenta noites. As águas cobriram tudo, mas a arca flutuava em segurança."
-    elementos:
-      - {tipo: titulo, em: 0.4, texto: "40 DIAS E 40 NOITES", x: 540, y: 300}
-
-  - cenario: arca
-    fase: 6
-    narracao: "Deus não se esqueceu de Noé. Ele fez soprar um vento, e as águas começaram a baixar."
-    elementos:
-      - {tipo: titulo, em: 0.4, texto: "A BONANÇA", x: 540, y: 300}
-
-  - cenario: arca
-    fase: 7
-    narracao: "Noé soltou uma pomba. Ela voltou com uma folha de oliveira no bico. Havia terra seca outra vez!"
-    elementos:
-      - {tipo: titulo, em: 0.4, texto: "A POMBA", x: 540, y: 260}
-
-  - cenario: arca
-    fase: 8
-    narracao: "A arca pousou sobre os montes de Ararate, e todos puderam sair. Noé agradeceu a Deus."
+    surge: true
+    narracao: Eles diziam, vamos fazer uma torre que chegue até o céu, e ficaremos famosos!
     personagens:
-      - {quem: noe, x: 540, y: 1780, escala: 1.25, pose: bracos_para_cima, expressao: feliz}
+      - {quem: caio, x: 540, y: 1750, pose: apontando, expressao: esperto, falando: [[0, "90%"]]}
     elementos:
-      - {tipo: titulo, em: 0.4, texto: "TERRA FIRME", x: 540, y: 300}
+      - {tipo: balao, quem: caio, em: "30%", ate: "99%", texto: "Até o céu!", x: 760, y: 900}
 
-  - cenario: arca
-    fase: 9
-    narracao: "Então Deus colocou um arco no céu, sinal da sua promessa: nunca mais as águas destruirão a terra. Quando vir um arco-íris, lembre-se: Deus cumpre o que promete."
+  - cenario: babel
+    fase: 7
+    surge: true
+    narracao: Tijolo sobre tijolo, ela crescia cada dia mais. Mas no coração deles havia orgulho. Queriam mostrar que não precisavam de Deus.
     elementos:
-      - {tipo: titulo, em: 0.4, texto: "A PROMESSA", x: 540, y: 260}
-      - {tipo: nome, em: "60%", titulo: "Gênesis 6 a 9", x: 540, y: 380}
+      - {tipo: carimbo, em: "65%", texto: "ORGULHO", x: 540, y: 1600}
 
+  - cenario: babel
+    fase: 8
+    narracao: Deus desceu para ver a cidade, e confundiu a língua deles.
+    chamado: {x: 540, y: 230, em: "10%"}
+
+  - cenario: babel
+    fase: 8
+    narracao: De repente, ninguém mais entendia ninguém!
+    personagens:
+      - {quem: ana, x: 210, y: 1720, pose: duvida, expressao: surpreso}
+      - {quem: caio, x: 540, y: 1800, pose: bracos_para_cima, expressao: surpreso}
+      - {quem: beto, x: 870, y: 1720, pose: duvida, expressao: bravo, virado: true}
+    elementos:
+      - {tipo: balao, quem: ana, em: 0.1, ate: "99%", texto: "Bonjour?", x: 330, y: 800}
+      - {tipo: balao, quem: caio, em: "25%", ate: "99%", texto: "Hello?!", x: 540, y: 560}
+      - {tipo: balao, quem: beto, em: "50%", ate: "99%", texto: "¿Qué dices?", x: 750, y: 700}
+
+  - cenario: babel
+    fase: 8
+    narracao: Sem se entender, a obra parou, e o povo se espalhou por toda a terra.
+    personagens:
+      - {quem: ana, x: 380, y: 1720, expressao: triste, virado: true, andar: {para: -200, em: "10%", ate: "100%"}}
+      - {quem: beto, x: 700, y: 1720, expressao: triste, andar: {para: 1300, em: "10%", ate: "100%"}}
+
+  - cenario: babel
+    fase: 8
+    narracao: Por isso aquele lugar se chamou Babel.
+    elementos:
+      - {tipo: titulo, em: 0.3, texto: "BABEL", x: 540, y: 250, tamanho: 140}
+      - {tipo: nome, em: 0.8, titulo: "Gênesis 11", x: 540, y: 1600}
+
+  - cenario: babel
+    fase: 8
+    narracao: Quando o orgulho fala mais alto, a gente deixa de se entender.
+    personagens:
+      - {quem: ana, x: 360, y: 1720, expressao: pensativo}
+      - {quem: beto, x: 720, y: 1720, expressao: pensativo, virado: true}
+    elementos:
+      - {tipo: titulo, em: "40%", texto: "MENOS ORGULHO", x: 540, y: 250}

@@ -35,7 +35,7 @@ ICONES = {'dinheiro': 'money', 'saco': 'bag', 'casa': 'house', 'coracao': 'heart
           'engrenagem': 'gear', 'livro': 'book', 'cadeado': 'lock', 'acordo': 'handshake'}
 FORMATOS = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 LARG, ALT = 1920, 1080
-CENARIOS = ['arca', 'criacao', 'cova', 'palacio', 'santuario', 'quarto_antigo', 'vale', 'lago', 'praia', 'velho_oeste', 'acampamento', 'silhueta', 'sala', 'escritorio', 'rua', 'jantar', 'palco', 'telhado', 'liso']
+CENARIOS = ['babel', 'arca', 'criacao', 'cova', 'palacio', 'santuario', 'quarto_antigo', 'vale', 'lago', 'praia', 'velho_oeste', 'acampamento', 'silhueta', 'sala', 'escritorio', 'rua', 'jantar', 'palco', 'telhado', 'liso']
 ELEMENTOS = {
     # tipo: (obrigatórios, opcionais, som)
     'nome':     (['titulo', 'x', 'y'], ['sub'], 'pop'),
@@ -153,6 +153,13 @@ async def falar(texto, voz, ritmo, destino):
             await asyncio.sleep(3 * (tentativa + 1))
 
 
+def aparar(a):
+    """Remove o silêncio do começo e do fim (a voz automática deixa quase 1 s no final)."""
+    som_ = np.flatnonzero(np.abs(a) > 0.01)
+    if not len(som_): return a
+    return a[max(0, som_[0] - int(0.03*SR)):som_[-1] + int(0.08*SR)]
+
+
 def narracoes(doc, pasta, saida, usar_tts):
     voz = doc.get('voz', 'pt-BR-AntonioNeural')
     out = []
@@ -163,7 +170,7 @@ def narracoes(doc, pasta, saida, usar_tts):
         if not arq and texto and usar_tts and voz != 'nenhuma':
             arq = saida / f'voz_{n:02d}.mp3'
             asyncio.run(falar(texto, voz, doc.get('ritmo', '+0%'), arq))
-        out.append(ler_audio(arq) if arq else None)
+        out.append(aparar(ler_audio(arq)) if arq else None)
     return out
 
 
@@ -638,6 +645,30 @@ def arca(c, t, lt, dur, cena):
         c.set_source_rgba(0.8, 0.88, 1, 0.55*(p if f == 4 else 1)); c.set_line_width(3); c.stroke()
 
 
+def babel(c, t, lt, dur, cena):
+    """fase = andares no começo da cena; sobe um pouco durante ela. fase 0 = sem torre."""
+    fase = int(cena.get('fase', 0)); hz = ALT*0.70
+    g = cairo.LinearGradient(0, 0, 0, hz)
+    g.add_color_stop_rgba(0, *hexc('5a86c0')); g.add_color_stop_rgba(1, *hexc('f2d6a8')); c.set_source(g); c.paint()
+    for i, (x, y) in enumerate(((160, 300), (880, 200), (700, 620))):
+        cloud(c, x + math.sin(t*0.3 + i)*40, y, 1.2, (1, 1, 1, 0.85))
+    for i in range(9):   # casas ao longe
+        x = i*135 - 30; h = 80 + (i*53) % 90
+        rrect(c, x, hz - h, 115, h + 5, 6); fs(c, hexc(('c99a6e', 'b5805e', 'd8b080')[i % 3]), 3)
+        rrect(c, x + 42, hz - 45, 30, 48, 12); fs(c, hexc('5a3a26'), 3)
+    if fase:
+        n = fase + (ease(lt/dur) if cena.get('surge') else 0)
+        for i in range(int(math.ceil(n))):
+            k = min(1.0, n - i); w = 720 - i*65; h = 130*k; y = hz + 20 - i*130
+            poly(c, [(LARG/2 - w/2, y), (LARG/2 - w/2 + 22, y - h), (LARG/2 + w/2 - 22, y - h), (LARG/2 + w/2, y)])
+            fs(c, hexc('c07a4a' if i % 2 else 'b06a40'), 5)
+            if k > 0.8:
+                for j in range(max(1, int(w//120))):
+                    x = LARG/2 - w/2 + 60 + j*120
+                    rrect(c, x, y - 90, 42, 90, 21); fs(c, hexc('4a2a1c'), 3)
+    chao(c, 'd0a066', '8a603a', hz)
+
+
 def adereco(c, t, p):
     """Desenhado nas coordenadas do personagem (pés em 0,0)."""
     if p.get('coroa'):
@@ -779,6 +810,7 @@ def quadro(cenas, t, total, escala):
     c.save(); cam(0.6)
     if cena['cenario'] == 'criacao': criacao(c, t, lt, dur, cena)
     elif cena['cenario'] == 'arca': arca(c, t, lt, dur, cena)
+    elif cena['cenario'] == 'babel': babel(c, t, lt, dur, cena)
     else: fundo(c, t, cena)
     c.restore()
     c.save(); cam(1.0)
@@ -807,8 +839,8 @@ def quadro(cenas, t, total, escala):
     c.restore()
     EN.W, EN.H = W, H
     f = 0
-    if idx > 0: f = max(f, 1 - ease(lt/0.25))
-    if idx < len(cenas) - 1: f = max(f, ease((lt - (dur - 0.2))/0.2))
+    if idx > 0: f = max(f, 1 - ease(lt/0.12))
+    if idx < len(cenas) - 1: f = max(f, ease((lt - (dur - 0.1))/0.1))
     f = max(f, 1 - ease(t/0.5), ease((t - (total - 0.8))/0.8))
     if f > 0: c.set_source_rgba(0, 0, 0, f); c.paint()
     return surf
@@ -863,7 +895,7 @@ def mixar(cenas, vozes, total, pasta, destino):
             por(cena['t0'] + tempo(cena['pedra']['ate'], dur), som('thud'), 0.8)
         for p in cena.get('personagens') or []:
             if 'cair' in p: por(cena['t0'] + tempo(p['cair'], dur) + 0.9, som('boom'), 0.9)
-        if vozes[i] is not None: por(cena['t0'] + 0.25, vozes[i])
+        if vozes[i] is not None: por(cena['t0'] + 0.1, vozes[i])
     musica = next((pasta / f for f in ('musica.mp3', 'musica.wav', 'musica.m4a') if (pasta / f).exists()), None)
     if musica:
         m = ler_audio(musica)
@@ -879,9 +911,10 @@ def mixar(cenas, vozes, total, pasta, destino):
 # ------------------------------------------------------------------ principal
 def montar_tempos(doc, vozes):
     t = 0.0
+    pausa = float(doc.get('pausa', 0.15))
     for cena, voz in zip(doc['cenas'], vozes):
-        if voz is not None: fala = len(voz)/SR + 0.25 + 0.5
-        else: fala = len((cena.get('narracao') or '').split())/2.5 + 0.75
+        if voz is not None: fala = len(voz)/SR + 0.1 + pausa
+        else: fala = len((cena.get('narracao') or '').split())/2.6 + 0.1 + pausa
         dur = max(float(cena.get('duracao', 0)), fala, 2.0)
         cena['t0'], cena['t1'] = t, t + dur
         t += dur

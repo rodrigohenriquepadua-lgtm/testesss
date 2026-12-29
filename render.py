@@ -35,7 +35,7 @@ ICONES = {'dinheiro': 'money', 'saco': 'bag', 'casa': 'house', 'coracao': 'heart
           'engrenagem': 'gear', 'livro': 'book', 'cadeado': 'lock', 'acordo': 'handshake'}
 FORMATOS = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 LARG, ALT = 1920, 1080
-CENARIOS = ['criacao', 'cova', 'palacio', 'santuario', 'quarto_antigo', 'vale', 'lago', 'praia', 'velho_oeste', 'acampamento', 'silhueta', 'sala', 'escritorio', 'rua', 'jantar', 'palco', 'telhado', 'liso']
+CENARIOS = ['arca', 'criacao', 'cova', 'palacio', 'santuario', 'quarto_antigo', 'vale', 'lago', 'praia', 'velho_oeste', 'acampamento', 'silhueta', 'sala', 'escritorio', 'rua', 'jantar', 'palco', 'telhado', 'liso']
 ELEMENTOS = {
     # tipo: (obrigatórios, opcionais, som)
     'nome':     (['titulo', 'x', 'y'], ['sub'], 'pop'),
@@ -48,7 +48,7 @@ ELEMENTOS = {
     'cartao':   (['titulo', 'linhas', 'x', 'y'], ['ate'], 'paper'),
     'estrelas': (['titulo', 'x', 'y'], ['nota'], 'ding'),
 }
-CHAVES_CENA = {'cenario', 'clima', 'narracao', 'duracao', 'personagens', 'elementos', 'placas', 'cavaleiros', 'zoom', 'barcos', 'rede', 'pedra', 'chamado', 'leoes', 'tampa', 'dia', 'surge'}
+CHAVES_CENA = {'cenario', 'clima', 'narracao', 'duracao', 'personagens', 'elementos', 'placas', 'cavaleiros', 'zoom', 'barcos', 'rede', 'pedra', 'chamado', 'leoes', 'tampa', 'dia', 'surge', 'fase'}
 CHAVES_PERSONAGEM = {'id', 'quem', 'x', 'y', 'escala', 'pose', 'expressao', 'virado', 'falando', 'gestos', 'expressoes', 'capacete', 'lanca', 'funda', 'cair', 'deitado', 'andar', 'coroa', 'ajoelhado', 'olhos_fechados'}
 CHAVES_NOVO = {'base', 'pele', 'cabelo', 'cor_cabelo', 'camisa', 'casaco', 'calca', 'sapato', 'chapeu', 'faixa',
                'lenco', 'gravata', 'bigode', 'barba', 'oculos', 'coldre', 'estrela', 'vestido', 'tunica', 'barba_cheia', 'feminino', 'crianca', 'gordo'}
@@ -538,6 +538,106 @@ def criacao(c, t, lt, dur, cena):
         glow(c, LARG/2, ALT*0.3, 800, (1, 0.8, 0.4), 0.09*d, 9)
 
 
+def bicho(c, tipo, x, y, s, passo=0.0):
+    c.save(); c.translate(x, y - abs(math.sin(passo))*10); c.scale(s, s)
+    def oval(px, py, rx, ry, cor):
+        c.save(); c.translate(px, py); c.scale(rx, ry); c.new_sub_path(); c.arc(0, 0, 1, 0, 6.3); c.restore(); fs(c, hexc(cor), 4)
+    if tipo == 'girafa':
+        for px in (-35, -10, 15, 38): rrect(c, px, -100, 14, 100, 5); fs(c, hexc('d9a441'), 3)
+        poly(c, [(25, -140), (62, -290), (90, -285), (60, -120)]); fs(c, hexc('e6b450'), 4)
+        oval(0, -125, 65, 42, 'e6b450'); oval(90, -295, 34, 22, 'e6b450')
+        for px, py in ((-30, -130), (5, -110), (25, -140), (55, -200), (68, -250)): oval(px, py, 11, 11, '8a5a24')
+        oval(98, -302, 4, 4, '2a1a10')
+    elif tipo == 'elefante':
+        for px in (-70, -30, 15, 50): rrect(c, px, -75, 32, 78, 10); fs(c, hexc('8f98a8'), 4)
+        oval(-5, -110, 95, 70, '9aa3b3'); oval(85, -145, 52, 52, '9aa3b3'); oval(62, -145, 28, 44, '8f98a8')
+        c.move_to(128, -140); c.curve_to(170, -110, 140, -50, 165, -40); stroke(c, 24, (0.6, 0.64, 0.7))
+        oval(103, -158, 6, 6, '2a1a10')
+    else:  # ovelha
+        for px in (-40, 25): rrect(c, px, -35, 14, 40, 5); fs(c, hexc('3a2a24'), 3)
+        for px, py in ((-40, -55), (0, -72), (40, -55), (0, -45)): oval(px, py, 42, 42, 'f4efe4')
+        oval(68, -78, 28, 26, '3a2a24')
+    c.restore()
+
+
+def arca(c, t, lt, dur, cena):
+    """Fases: 1 aviso, 2 construção, 3 animais, 4 chuva, 5 flutuando, 6 bonança, 7 pomba, 8 monte, 9 arco-íris."""
+    f = int(cena.get('fase', 1)); p = ease((lt - tempo(cena.get('surge', '10%'), dur))/max(1.0, dur*0.6))
+    chuva = f in (4, 5); noite = chuva
+    g = cairo.LinearGradient(0, 0, 0, ALT*0.7)
+    a, b = (('2a3348', '66708a') if noite else (('6a9ac8', 'cfe6f2') if f != 1 else ('7a5a6a', 'e8b080')))
+    g.add_color_stop_rgba(0, *hexc(a)); g.add_color_stop_rgba(1, *hexc(b)); c.set_source(g); c.paint()
+    if f >= 6:
+        c.new_sub_path(); c.arc(LARG*0.8, ALT*0.14, 80, 0, 6.3); fs(c, hexc('ffe27a'), 4)
+    if f == 9:
+        for i, cor in enumerate(('e8483a', 'f59a3a', 'f7d948', '5ab85a', '4aa0e0', '4a5ac0', '8a55b0')):
+            c.new_sub_path(); c.arc(LARG/2, ALT*0.62, 660 - i*34, math.pi, math.pi*(1 + p)); stroke(c, 34, hexc(cor)[:3])
+    for i, (x, y) in enumerate(((180, 250), (620, 180), (960, 360), (330, 430))):
+        if f < 6 or i < 2:
+            cor = (0.28, 0.3, 0.38, 1) if chuva else (1, 1, 1, 0.9)
+            cloud(c, x + math.sin(t*0.3 + i)*40, y, 2.0 if chuva else 1.2, cor)
+    agua = {5: 1.0, 6: 1.0, 7: 0.9, 4: 0.35*p}.get(f, 0)
+    nivel = lerp(ALT + 100, ALT*0.66, agua)
+    if f <= 4: chao(c, '8fae58' if f < 4 else '6a7a50', '5a6a34', ALT*0.70)
+    if f >= 8:
+        poly(c, [(-300, ALT + 200), (-100, ALT*0.82), (LARG*0.3, ALT*0.68), (LARG*0.7, ALT*0.68), (LARG + 100, ALT*0.82), (LARG + 300, ALT + 200)])
+        fs(c, hexc('7a6a58'), 5); chao(c, '86a854', '4f6a30', ALT*0.82)
+    # arca
+    if f >= 2:
+        sobe = p if f == 2 else 1.0
+        base = {5: ALT*0.70, 6: ALT*0.70, 7: ALT*0.69, 4: lerp(ALT*0.72, ALT*0.70, p)}.get(f, ALT*0.72 if f < 8 else ALT*0.69)
+        bal = math.sin(t*1.7)*14 if f in (5, 6, 7) else 0
+        c.save(); c.translate(LARG/2, base + bal); c.rotate(math.sin(t*1.2)*0.035 if f == 5 else 0)
+        if f == 2:
+            c.rectangle(-520, -700*sobe, 1040, 700*sobe + 40); c.clip()
+        casco = lambda: (c.move_to(-470, -250), c.line_to(470, -250), c.curve_to(440, -60, 360, 10, 290, 20),
+                         c.line_to(-290, 20), c.curve_to(-360, 10, -440, -60, -470, -250), c.close_path())
+        shade(c, casco, lambda: c.rectangle(-500, -90, 1000, 130), hexc('9a6236'), hexc('754726'), 5)
+        c.save(); casco(); c.clip()
+        for y in (-200, -145, -90, -35): c.move_to(-480, y); c.line_to(480, y); stroke(c, 3)
+        c.restore()
+        rrect(c, -290, -430, 580, 180, 8); fs(c, hexc('b07a48'), 5)
+        poly(c, [(-330, -430), (0, -550), (330, -430)]); fs(c, hexc('6a4028'), 5)
+        for x in (-220, -130, 100, 190): rrect(c, x, -385, 55, 60, 8); fs(c, hexc('3a2418'), 4)
+        rrect(c, -55, -390, 110, 140, 40); fs(c, hexc('3a2418'), 4)
+        c.restore()
+        if f == 2:
+            for x in (-430, 430):
+                rrect(c, LARG/2 + x - 9, base - 520, 18, 540, 4); fs(c, hexc('c9a070'), 3)
+    if f == 3:
+        for i, tipo in enumerate(('girafa', 'girafa', 'elefante', 'elefante', 'ovelha', 'ovelha')):
+            k = clamp(p*1.5 - (i//2)*0.25)
+            bicho(c, tipo, lerp(-250 - i*40, 400 + (i % 2)*230 - (i//2)*40, k), ALT*0.79 + (i//2)*120, 0.85, t*8 + i if k < 1 else 0)
+    if f >= 9:
+        for i, (tipo, x, y) in enumerate((('girafa', 150, 1720), ('elefante', 860, 1730), ('ovelha', 420, 1800))):
+            bicho(c, tipo, x, y, 0.8)
+    if agua:
+        c.move_to(-300, nivel)
+        for i in range(-3, 30):
+            x = i*LARG/20; c.line_to(x, nivel + math.sin(t*2.4 + i*0.9)*14)
+        c.line_to(LARG + 400, ALT + 300); c.line_to(-300, ALT + 300); c.close_path()
+        c.set_source_rgba(0.13, 0.32, 0.48, 0.94); c.fill()
+        for i in range(12):
+            y = nivel + 60 + i*i*4
+            for j in range(-1, 5):
+                x = j*290 + (i*97) % 290 + math.sin(t + i + j)*30
+                c.move_to(x, y); c.curve_to(x + 30, y - 10, x + 60, y - 10, x + 90, y); stroke(c, 3, (0.7, 0.85, 0.95))
+    if f == 7:   # pomba
+        x = lerp(LARG + 120, LARG*0.3, p); y = 520 + math.sin(t*3)*25; a = math.sin(t*12)*35
+        glow(c, x, y, 150, (1, 1, 0.9), 0.08, 5)
+        poly(c, [(x - 10, y), (x + 30, y - 75 - a), (x + 45, y)]); fs(c, (0.96, 0.96, 0.96, 1), 3)
+        for dx, dy, rx, ry in ((10, 8, 58, 28), (-48, -10, 24, 22)):
+            c.save(); c.translate(x + dx, y + dy); c.scale(rx, ry); c.new_sub_path(); c.arc(0, 0, 1, 0, 6.3); c.restore(); fs(c, (1, 1, 1, 1), 3)
+        c.new_sub_path(); c.arc(x - 55, y - 15, 4, 0, 6.3); c.set_source_rgb(*LINE); c.fill()
+        c.move_to(x - 70, y - 6); c.line_to(x - 118, y + 14); stroke(c, 4, (0.3, 0.4, 0.15))
+        for i in range(3): poly(c, [(x - 82 - i*14, y + i*5), (x - 100 - i*14, y - 8 + i*5), (x - 92 - i*14, y + 12 + i*5)]); fs(c, hexc('5a9a3a'), 2)
+    if chuva:
+        for i in range(190):
+            x = (i*137 - t*260) % (LARG + 200) - 100; y = (i*311 + t*1500) % ALT
+            c.move_to(x, y); c.line_to(x - 9, y + 48)
+        c.set_source_rgba(0.8, 0.88, 1, 0.55*(p if f == 4 else 1)); c.set_line_width(3); c.stroke()
+
+
 def adereco(c, t, p):
     """Desenhado nas coordenadas do personagem (pés em 0,0)."""
     if p.get('coroa'):
@@ -678,6 +778,7 @@ def quadro(cenas, t, total, escala):
 
     c.save(); cam(0.6)
     if cena['cenario'] == 'criacao': criacao(c, t, lt, dur, cena)
+    elif cena['cenario'] == 'arca': arca(c, t, lt, dur, cena)
     else: fundo(c, t, cena)
     c.restore()
     c.save(); cam(1.0)
@@ -749,6 +850,9 @@ def mixar(cenas, vozes, total, pasta, destino):
             por(cena['t0'] + janela(e, dur)[0], som(ELEMENTOS[e['tipo']][2]), 0.45)
         if cena.get('chamado'):
             for k in range(2): por(cena['t0'] + tempo(cena['chamado'].get('em', 0.3), dur) + k*0.25, som('ding'), 0.8)
+        if cena['cenario'] == 'arca' and cena.get('fase') in (4, 5):
+            n_ = int(dur*SR); ch = np.diff(rng.standard_normal(n_ + 1))
+            por(cena['t0'], ch*np.minimum(1, np.minimum(np.arange(n_), n_ - np.arange(n_))/(SR*0.4)), 0.035)
         for d in cena.get('leoes') or []:
             if d.get('estado') == 'rugindo':
                 n_ = int(1.3*SR); tt = np.arange(n_)/SR

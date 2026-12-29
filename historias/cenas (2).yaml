@@ -1,0 +1,77 @@
+titulo: A criacao do mundo
+formato: 9x16
+voz: pt-BR-AntonioNeural
+ritmo: "-5%"
+
+cenas:
+  - cenario: criacao
+    dia: 0
+    surge: "25%"
+    narracao: "Imagine um mundo sem nada. Sem luz, sem chão, sem nenhum som. Só escuridão sobre as águas."
+    elementos:
+      - {tipo: titulo, em: 0.4, texto: "ANTES DE TUDO", x: 540, y: 1700}
+
+  - cenario: criacao
+    dia: 1
+    surge: "25%"
+    narracao: "Então Deus disse: que haja luz. E a luz apareceu. Ele separou a luz das trevas. Foi o primeiro dia."
+    elementos:
+      - {tipo: titulo, em: 0.4, texto: "1º DIA", x: 540, y: 1700}
+      - {tipo: nome, em: "35%", titulo: "A luz", x: 540, y: 1800}
+
+  - cenario: criacao
+    dia: 2
+    surge: "25%"
+    narracao: "No segundo dia, Deus fez o céu, separando as águas de cima das águas de baixo."
+    elementos:
+      - {tipo: titulo, em: 0.4, texto: "2º DIA", x: 540, y: 1700}
+      - {tipo: nome, em: "35%", titulo: "O céu", x: 540, y: 1800}
+
+  - cenario: criacao
+    dia: 3
+    surge: "25%"
+    narracao: "No terceiro dia, ele juntou os mares e fez aparecer a terra seca. Dela brotaram plantas, flores e árvores."
+    elementos:
+      - {tipo: titulo, em: 0.4, texto: "3º DIA", x: 540, y: 1700}
+      - {tipo: nome, em: "35%", titulo: "Terra e plantas", x: 540, y: 1800}
+
+  - cenario: criacao
+    dia: 4
+    surge: "25%"
+    narracao: "No quarto dia, colocou no céu o sol para o dia, a lua para a noite, e também as estrelas."
+    elementos:
+      - {tipo: titulo, em: 0.4, texto: "4º DIA", x: 540, y: 1700}
+      - {tipo: nome, em: "35%", titulo: "Sol, lua e estrelas", x: 540, y: 1800}
+
+  - cenario: criacao
+    dia: 5
+    surge: "25%"
+    narracao: "No quinto dia, encheu as águas de peixes e o céu de aves."
+    elementos:
+      - {tipo: titulo, em: 0.4, texto: "5º DIA", x: 540, y: 1700}
+      - {tipo: nome, em: "35%", titulo: "Peixes e aves", x: 540, y: 1800}
+
+  - cenario: criacao
+    dia: 6
+    surge: "25%"
+    narracao: "No sexto dia, criou os animais da terra. E por fim, o homem e a mulher, à sua imagem. E viu que tudo era muito bom."
+    elementos:
+      - {tipo: titulo, em: 0.4, texto: "6º DIA", x: 540, y: 1700}
+      - {tipo: nome, em: "35%", titulo: "Animais e pessoas", x: 540, y: 1800}
+
+  - cenario: criacao
+    dia: 7
+    surge: "25%"
+    narracao: "No sétimo dia, a obra estava completa. Deus descansou, abençoou esse dia e o tornou santo."
+    elementos:
+      - {tipo: titulo, em: 0.4, texto: "7º DIA", x: 540, y: 1700}
+      - {tipo: nome, em: "35%", titulo: "O descanso", x: 540, y: 1800}
+
+  - cenario: criacao
+    dia: 7
+    surge: "0"
+    narracao: "Foi assim que Deus criou o mundo em sete dias. E tudo o que você vê começou com uma palavra dele."
+    elementos:
+      - {tipo: titulo, em: "20%", texto: "E VIU QUE ERA BOM", x: 540, y: 640}
+      - {tipo: nome, em: "40%", titulo: "Gênesis 1 e 2", x: 540, y: 1780}
+

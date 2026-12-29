@@ -35,7 +35,7 @@ ICONES = {'dinheiro': 'money', 'saco': 'bag', 'casa': 'house', 'coracao': 'heart
           'engrenagem': 'gear', 'livro': 'book', 'cadeado': 'lock', 'acordo': 'handshake'}
 FORMATOS = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 LARG, ALT = 1920, 1080
-CENARIOS = ['vale', 'lago', 'praia', 'velho_oeste', 'acampamento', 'silhueta', 'sala', 'escritorio', 'rua', 'jantar', 'palco', 'telhado', 'liso']
+CENARIOS = ['santuario', 'quarto_antigo', 'vale', 'lago', 'praia', 'velho_oeste', 'acampamento', 'silhueta', 'sala', 'escritorio', 'rua', 'jantar', 'palco', 'telhado', 'liso']
 ELEMENTOS = {
     # tipo: (obrigatórios, opcionais, som)
     'nome':     (['titulo', 'x', 'y'], ['sub'], 'pop'),
@@ -48,8 +48,8 @@ ELEMENTOS = {
     'cartao':   (['titulo', 'linhas', 'x', 'y'], ['ate'], 'paper'),
     'estrelas': (['titulo', 'x', 'y'], ['nota'], 'ding'),
 }
-CHAVES_CENA = {'cenario', 'clima', 'narracao', 'duracao', 'personagens', 'elementos', 'placas', 'cavaleiros', 'zoom', 'barcos', 'rede', 'pedra'}
-CHAVES_PERSONAGEM = {'id', 'quem', 'x', 'y', 'escala', 'pose', 'expressao', 'virado', 'falando', 'gestos', 'expressoes', 'capacete', 'lanca', 'funda', 'cair'}
+CHAVES_CENA = {'cenario', 'clima', 'narracao', 'duracao', 'personagens', 'elementos', 'placas', 'cavaleiros', 'zoom', 'barcos', 'rede', 'pedra', 'chamado'}
+CHAVES_PERSONAGEM = {'id', 'quem', 'x', 'y', 'escala', 'pose', 'expressao', 'virado', 'falando', 'gestos', 'expressoes', 'capacete', 'lanca', 'funda', 'cair', 'deitado', 'andar'}
 CHAVES_NOVO = {'base', 'pele', 'cabelo', 'cor_cabelo', 'camisa', 'casaco', 'calca', 'sapato', 'chapeu', 'faixa',
                'lenco', 'gravata', 'bigode', 'barba', 'oculos', 'coldre', 'estrela', 'vestido', 'tunica', 'barba_cheia', 'feminino', 'crianca', 'gordo'}
 
@@ -235,6 +235,7 @@ def interior(c, t, m, cena):
 def fundo(c, t, cena):
     m = MOODS[CLIMAS[cena.get('clima', 'entardecer')]]
     nome = cena['cenario']
+    if nome in ('santuario', 'quarto_antigo'): antigo(c, t, cena); return
     if nome == 'vale': vale(c, t, m); return
     if nome in ('lago', 'praia'): lago(c, t, m, cena); return
     if LARG < ALT:
@@ -343,6 +344,58 @@ def vale(c, t, m):
         c.arc(0, 0, 4 + i % 5, 0, 6.3); fs(c, hexc('a8795a'), 2); c.restore()
 
 
+def lamparina(c, t, x, y, s=1.0, luz=True):
+    if luz: glow(c, x, y - 30*s, 190*s, (1, 0.7, 0.3), 0.42 + 0.05*math.sin(t*9 + x), 6)
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.move_to(-34, 0); c.curve_to(-30, 30, 30, 30, 34, 0); c.close_path(); fs(c, hexc('b5703f'), 3)
+    h = 44 + 6*math.sin(t*12 + x)
+    c.move_to(-12, -2); c.curve_to(-14, -h*0.6, -2, -h*0.7, 0, -h); c.curve_to(6, -h*0.6, 16, -h*0.4, 12, -2)
+    c.close_path(); c.set_source_rgba(*hexc('ffc44a')); c.fill(); c.restore()
+
+
+def antigo(c, t, cena):
+    """Ambiente do Antigo Testamento: pedra, cortinas e lamparinas."""
+    fy = ALT*0.72
+    c.set_source_rgba(*hexc('5a463c')); c.paint()
+    for lin in range(int(fy//95) + 1):
+        for col in range(-1, int(LARG//190) + 2):
+            rrect(c, col*190 + (lin % 2)*95 + 5, lin*95 + 5, 180, 85, 14)
+            c.set_source_rgba(*hexc(('6e574a', '766052', '685246')[(lin*3 + col) % 3])); c.fill()
+    chao(c, '8a6648', '4a3428', fy)
+    if cena['cenario'] == 'santuario':
+        for x0, w in ((0, LARG*0.2), (LARG*0.8, LARG*0.2)):
+            c.rectangle(x0, 0, w, fy); fs(c, hexc('4a2f66'), 4)
+            for k in range(1, 4):
+                c.move_to(x0 + w*k/4, 0); c.curve_to(x0 + w*k/4 - 18, fy*0.3, x0 + w*k/4 + 18, fy*0.6, x0 + w*k/4, fy); stroke(c, 5, (0.18, 0.1, 0.27))
+            c.rectangle(x0, fy*0.12, w, 26); fs(c, hexc('c9a23a'), 3)
+        cx = LARG/2
+        rrect(c, cx - 8, fy - 430, 16, 430, 4); fs(c, hexc('c9a23a'), 3)
+        for r in (70, 140, 210):
+            c.new_sub_path(); c.arc(cx, fy - 430, r, 0, math.pi); stroke(c, 16, (0.79, 0.64, 0.23))
+        glow(c, cx, fy - 450, 300, (1, 0.7, 0.3), 0.22, 6)
+        for k in range(-3, 4): lamparina(c, t, cx + k*70, fy - 440, 0.6, False)
+    else:
+        rrect(c, LARG*0.62, ALT*0.2, 230, 290, 110); fs(c, hexc('141c3a'), 8)
+        for i in range(12):
+            c.arc(LARG*0.62 + 30 + (i*67) % 175, ALT*0.2 + 40 + (i*43) % 220, 3, 0, 6.3); c.set_source_rgb(1, 1, 0.9); c.fill()
+        rrect(c, 90, ALT*0.39, 250, 22, 6); fs(c, hexc('5a3a26'), 3)
+        lamparina(c, t, 215, ALT*0.39 - 30)
+    for x, s in ((80, 1.0), (LARG - 90, 0.8)):
+        c.save(); c.translate(x, fy + 70); c.scale(s, s)
+        c.move_to(-35, -150); c.curve_to(-20, -110, -90, -90, -70, -20); c.curve_to(-55, 20, 55, 20, 70, -20)
+        c.curve_to(90, -90, 20, -110, 35, -150); c.close_path(); fs(c, hexc('a8643c'), 4); c.restore()
+
+
+def chamado(c, t, lt, dur, d):
+    t0 = tempo(d.get('em', 0.3), dur)
+    if lt < t0: return
+    a = clamp((lt - t0)/0.5); x, y = d['x'], d['y']
+    glow(c, x, y, 420, (1, 0.93, 0.65), 0.2*a, 8)
+    for i in range(3):
+        k = ((lt - t0)*0.6 + i/3) % 1
+        c.new_sub_path(); c.arc(x, y, 50 + k*330, 0, 6.3); c.set_source_rgba(1, 0.92, 0.6, a*(1 - k)*0.8); c.set_line_width(8); c.stroke()
+
+
 def adereco(c, t, p):
     """Desenhado nas coordenadas do personagem (pés em 0,0)."""
     if p.get('capacete'):
@@ -382,8 +435,18 @@ def altura_cabeca(p):
 
 
 def desenhar_personagem(c, p, t, lt, dur, i, falas):
-    c.save(); c.translate(p['x'], p.get('y', pe())); s = p.get('escala', escala_padrao())
-    if 'cair' not in p:
+    x, y = p['x'], p.get('y', pe())
+    if 'andar' in p:
+        a = p['andar']; t0, t1 = tempo(a['em'], dur), tempo(a['ate'], dur)
+        k = clamp((lt - t0)/(t1 - t0)); x = lerp(x, a['para'], ease(k))
+        if 0 < k < 1: y -= abs(math.sin(lt*11))*14
+    c.save(); c.translate(x, y); s = p.get('escala', escala_padrao())
+    dorme = p.get('deitado', False)
+    if dorme:
+        rrect(c, -360*s, -20*s, 400*s, 45*s, 18); fs(c, hexc('b89a62'), 3)
+        c.save(); c.translate(0, -65*s); c.rotate(-math.pi/2)
+    if dorme: pass
+    elif 'cair' not in p:
         c.save(); c.scale(s, s*0.16); c.arc(0, 0, 110, 0, 6.3); c.set_source_rgba(0, 0, 0, 0.22); c.fill(); c.restore()
     else:
         k = clamp((lt - tempo(p['cair'], dur))/0.9)**2
@@ -401,9 +464,13 @@ def desenhar_personagem(c, p, t, lt, dur, i, falas):
     janelas = [(tempo(a, dur), tempo(b, dur)) for a, b in p.get('falando') or []] + falas
     if any(a <= lt <= b for a, b in janelas) and int(lt*8) % 2 == 0:
         EXPR['_fala'] = dict(EXPR[ex], mouth_o=True); ex = '_fala'
-    pisca = ((t + i*1.37) % 3.6) < 0.13
+    pisca = dorme or ((t + i*1.37) % 3.6) < 0.13
     character(c, p['quem'], t, pose, ex, pisca, p.get('virado', False), destino, k, i)
     adereco(c, t, p)
+    if dorme:
+        c.restore()
+        ini = -170 if CAST[p['quem']].get('chibi') else -330
+        rrect(c, ini*s, -135*s, (20 - ini)*s, 140*s, 40); fs(c, hexc('7a4a4a'), 3)
     c.restore()
 
 
@@ -438,7 +505,7 @@ def desenhar_elemento(c, e, lt, dur, cena):
     elif tipo == 'carimbo': stamp(c, lt, t0, e['x'], e['y'], str(e['texto']))
     elif tipo == 'balao':
         p = next(p for p in cena['personagens'] if p.get('id', p['quem']) == e['quem'])
-        hx, hy = p['x'], altura_cabeca(p)
+        hx, hy = p.get('andar', {}).get('para', p['x']), altura_cabeca(p)
         bx = clamp(e.get('x', hx + (120 if hx < LARG/2 else -120)), 310, LARG - 310)
         by = e.get('y', max(150, hy - 230))
         bubble(c, lt, t0, t1, bx, by, str(e['texto']), tip=(hx - bx, hy - by - 85), size=34, maxw=520,
@@ -468,6 +535,7 @@ def quadro(cenas, t, total, escala):
     for b in cena.get('barcos') or []:
         if b.get('atras'): barco(c, t, b)
     elementos = cena.get('elementos') or []
+    if cena.get('chamado'): chamado(c, t, lt, dur, cena['chamado'])
     for i, p in enumerate(cena.get('personagens') or []):
         pid = p.get('id', p['quem'])
         falas = [janela(e, dur) for e in elementos if e['tipo'] == 'balao' and e['quem'] == pid and not e.get('pensamento')]
@@ -529,6 +597,8 @@ def mixar(cenas, vozes, total, pasta, destino):
         if i: por(cena['t0'] - 0.2, som('whoosh'), 0.45)
         for e in cena.get('elementos') or []:
             por(cena['t0'] + janela(e, dur)[0], som(ELEMENTOS[e['tipo']][2]), 0.45)
+        if cena.get('chamado'):
+            for k in range(2): por(cena['t0'] + tempo(cena['chamado'].get('em', 0.3), dur) + k*0.25, som('ding'), 0.8)
         if cena.get('pedra'):
             por(cena['t0'] + tempo(cena['pedra']['em'], dur), som('whoosh'), 0.8)
             por(cena['t0'] + tempo(cena['pedra']['ate'], dur), som('thud'), 0.8)

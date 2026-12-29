@@ -1,0 +1,204 @@
+titulo: 'Abraão e Ló: dois caminhos, uma promessa'
+formato: 9x16
+voz: pt-BR-AntonioNeural
+ritmo: -3%
+novos_personagens:
+  abraao:
+    base: dad
+    pele: c
+    cabelo: curto
+    cor_cabelo: '#5a4634'
+    camisa: '#c7a36b'
+    casaco: '#8b6848'
+    calca: '#6c5843'
+    sapato: '#49382b'
+    tunica: true
+    barba_cheia: true
+  lo:
+    base: you
+    pele: c
+    cabelo: curto
+    cor_cabelo: '#38291f'
+    camisa: '#8b9b78'
+    casaco: '#64765e'
+    calca: '#75634c'
+    sapato: '#49382b'
+    tunica: true
+    barba_cheia: true
+  sara:
+    base: mom
+    pele: c
+    cabelo: longo
+    cor_cabelo: '#3a281e'
+    camisa: '#b87962'
+    calca: '#80634f'
+    sapato: '#49382b'
+    tunica: true
+cenas:
+- cenario: vale
+  clima: dourado
+  narracao: Abraão e seu sobrinho Ló prosperaram juntos. Seus rebanhos cresceram, e já faltava espaço para todos
+    permanecerem unidos.
+  personagens:
+  - quem: abraao
+    x: 330
+    y: 1510
+    escala: 1.15
+    pose: apresentando
+    expressao: feliz
+  - quem: lo
+    x: 760
+    y: 1510
+    escala: 1.12
+    expressao: neutro
+  - quem: sara
+    x: 540
+    y: 1530
+    escala: 0.95
+    expressao: feliz
+  elementos:
+  - tipo: titulo
+    em: 0.3
+    texto: ABRAÃO E LÓ
+    x: 540
+    y: 360
+  - tipo: nome
+    em: 1.4
+    titulo: Gênesis 13
+    x: 540
+    y: 470
+- cenario: acampamento
+  clima: dia
+  narracao: Os pastores começaram a discutir pelos pastos. Abraão percebeu que era hora de agir para preservar a
+    paz.
+  personagens:
+  - quem: abraao
+    x: 300
+    y: 1510
+    pose: pensando
+    expressao: preocupado
+  - quem: lo
+    x: 760
+    y: 1510
+    pose: bracos_cruzados
+    expressao: preocupado
+  elementos:
+  - tipo: legenda
+    em: 25%
+    texto: Os pastores discutiam
+    y: 470
+- cenario: vale
+  clima: dia
+  narracao: 'Ele chamou Ló e propôs: escolha primeiro a região que deseja. Se você for para um lado, seguirei para
+    o outro.'
+  personagens:
+  - quem: abraao
+    x: 330
+    y: 1510
+    pose: apresentando
+    expressao: feliz
+  - quem: lo
+    x: 760
+    y: 1510
+    pose: parado
+    expressao: surpreso
+  elementos:
+  - tipo: balao
+    quem: abraao
+    em: 25%
+    ate: 95%
+    texto: Vamos resolver isso em paz.
+    x: 330
+    y: 560
+- cenario: vale
+  clima: dourado
+  narracao: Ló observou a planície do Jordão. Era verde, fértil e parecia oferecer as melhores condições para seus
+    rebanhos.
+  personagens:
+  - quem: abraao
+    x: 300
+    y: 1510
+    pose: apontando
+    expressao: neutro
+  - quem: lo
+    x: 760
+    y: 1510
+    pose: pensando
+    expressao: pensativo
+  elementos:
+  - tipo: legenda
+    em: 20%
+    texto: Escolha primeiro, Ló.
+    y: 500
+- cenario: vale
+  clima: dia
+  narracao: Ele escolheu a planície e partiu para o leste. Abraão permaneceu em Canaã, sem disputar a melhor aparência.
+  personagens:
+  - quem: lo
+    x: 700
+    y: 1510
+    pose: apontando
+    expressao: feliz
+  - quem: abraao
+    x: 300
+    y: 1510
+    pose: parado
+    expressao: neutro
+  elementos:
+  - tipo: titulo
+    em: 30%
+    texto: A PLANÍCIE VERDE
+    x: 540
+    y: 420
+- cenario: vale
+  clima: entardecer
+  narracao: Quando Ló partiu, Deus falou com Abraão e renovou sua promessa sobre aquela terra e sua descendência.
+  personagens:
+  - quem: lo
+    x: 760
+    y: 1510
+    pose: acenando
+    expressao: feliz
+  - quem: abraao
+    x: 300
+    y: 1510
+    pose: parado
+    expressao: pensativo
+  elementos:
+  - tipo: legenda
+    em: 25%
+    texto: Cada um seguiu seu caminho
+    y: 480
+- cenario: silhueta
+  clima: dourado
+  narracao: Abraão abriu mão da disputa, mas não da promessa. Escolheu a paz e continuou confiando em Deus.
+  personagens:
+  - quem: abraao
+    x: 540
+    y: 1510
+    escala: 1.25
+    pose: pensando
+    expressao: neutro
+  elementos:
+  - tipo: titulo
+    em: 20%
+    texto: DEUS RENOVA A PROMESSA
+    x: 540
+    y: 390
+- cenario: vale
+  clima: dourado
+  narracao: Nem sempre o caminho mais bonito é o melhor. Com Deus, até a escolha que parecia menor pode florescer
+    em bênção.
+  personagens:
+  - quem: abraao
+    x: 540
+    y: 1510
+    escala: 1.2
+    pose: bracos_para_cima
+    expressao: surpreso
+  elementos:
+  - tipo: titulo
+    em: 15%
+    texto: COM DEUS, O CAMINHO FLORESCE
+    x: 540
+    y: 390

@@ -1,0 +1,121 @@
+titulo: Daniel na cova dos leões
+formato: 9x16
+voz: pt-BR-AntonioNeural
+ritmo: "-5%"
+
+novos_personagens:
+  daniel: {base: dad, pele: b, cabelo: curto, cor_cabelo: "#bdb6ac", camisa: "#2f6a6a", casaco: "#d8c8a0", calca: "#4a4a4a", sapato: "#6a4a2c", tunica: true, barba_cheia: true, oculos: false, gravata: false}
+  dario: {base: dad, pele: c, cabelo: longo, cor_cabelo: "#1e1410", camisa: "#5a2a6a", casaco: "#c9a23a", calca: "#3a2a4a", sapato: "#6a4a2c", tunica: true, barba_cheia: true, oculos: false, gravata: false}
+  invejoso: {base: dad, pele: b, cabelo: careca, camisa: "#7a5a3a", casaco: "#4a3a2a", sapato: "#4a2e1c", tunica: true, barba_cheia: true, oculos: false, gravata: false}
+
+cenas:
+  - cenario: quarto_antigo
+    clima: dourado
+    narracao: Três vezes por dia, ele abria a janela, se ajoelhava e orava. Até que isso virou crime.
+    personagens:
+      - {quem: daniel, x: 540, pose: segurando, ajoelhado: true, olhos_fechados: true}
+    elementos:
+      - {tipo: titulo, em: 0.4, texto: "ELE NÃO PAROU DE ORAR", x: 540, y: 260}
+
+  - cenario: palacio
+    clima: dia
+    narracao: Homens invejosos convenceram o rei a assinar uma lei. Por trinta dias, ninguém poderia orar a mais ninguém, somente pedir ao rei.
+    personagens:
+      - {quem: invejoso, x: 270, pose: apresentando, expressao: esperto, falando: [["5%", "60%"]]}
+      - {quem: dario, x: 780, coroa: true, expressao: pensativo, virado: true}
+    elementos:
+      - {tipo: carimbo, em: "65%", texto: "LEI ASSINADA", x: 540, y: 520}
+
+  - cenario: quarto_antigo
+    clima: entardecer
+    narracao: Ele soube da lei. Mesmo assim, ajoelhou-se e orou, como sempre fazia.
+    personagens:
+      - {quem: daniel, x: 540, pose: segurando, ajoelhado: true, olhos_fechados: true}
+
+  - cenario: palacio
+    clima: entardecer
+    narracao: Os homens correram ao rei. E o rei ficou muito triste, porque o acusado era Daniel, o seu homem de confiança.
+    personagens:
+      - {quem: invejoso, x: 270, pose: apontando, expressao: esperto, falando: [["0%", "30%"]]}
+      - {quem: dario, x: 780, coroa: true, expressao: preocupado, virado: true, expressoes: [["45%", triste]]}
+    elementos:
+      - {tipo: nome, em: "65%", titulo: "DANIEL", sub: "o homem que orava", x: 450, y: 420}
+      - {tipo: nome, em: "20%", titulo: "REI DARIO", x: 780, y: 500}
+
+  - cenario: palacio
+    clima: entardecer
+    narracao: Mas a lei não podia ser mudada. E o rei disse. Que o seu Deus, a quem você serve, o livre.
+    personagens:
+      - {quem: daniel, x: 290, expressao: neutro}
+      - {quem: dario, x: 780, coroa: true, expressao: triste, virado: true, falando: [["50%", "95%"]]}
+    elementos:
+      - {tipo: balao, quem: dario, em: "50%", ate: "99%", texto: "Que o seu Deus o livre!", x: 640, y: 480}
+
+  - cenario: cova
+    clima: entardecer
+    narracao: Então ele foi lançado na cova dos leões, e uma pedra fechou a entrada.
+    tampa: true
+    personagens:
+      - {quem: daniel, x: 540, escala: 1.45, expressao: preocupado}
+    elementos:
+      - {tipo: carimbo, em: "70%", texto: "SELADA", x: 540, y: 620}
+
+  - cenario: cova
+    clima: noite
+    narracao: No escuro, os rugidos. Olhos famintos. E nenhuma saída.
+    duracao: 5
+    tampa: true
+    leoes:
+      - {x: 210, y: 1600, escala: 1.2, estado: rugindo}
+      - {x: 880, y: 1620, escala: 1.25, estado: rugindo, virado: true}
+    personagens:
+      - {quem: daniel, x: 540, escala: 1.4, expressao: preocupado}
+
+  - cenario: cova
+    clima: noite
+    narracao: Mas ele não estava sozinho. Uma luz brilhou, e os leões se calaram.
+    duracao: 5.5
+    tampa: true
+    chamado: {x: 540, y: 560, em: "35%"}
+    leoes:
+      - {x: 210, y: 1640, escala: 1.2, estado: dormindo}
+      - {x: 880, y: 1660, escala: 1.25, estado: dormindo, virado: true}
+    personagens:
+      - {quem: daniel, x: 540, pose: segurando, ajoelhado: true, olhos_fechados: true}
+
+  - cenario: palacio
+    clima: noite
+    narracao: No palácio, o rei não comeu e não conseguiu dormir.
+    personagens:
+      - {quem: dario, x: 540, coroa: true, pose: pensando, expressao: preocupado}
+
+  - cenario: cova
+    clima: dia
+    narracao: Bem cedo, ele correu até a cova e gritou. Daniel! O seu Deus conseguiu livrar você?
+    leoes:
+      - {x: 210, y: 1640, escala: 1.2, estado: dormindo}
+      - {x: 880, y: 1660, escala: 1.25, estado: dormindo, virado: true}
+    personagens:
+      - {quem: dario, x: 540, y: 760, escala: 0.8, coroa: true, expressao: preocupado, falando: [["40%", "95%"]]}
+    elementos:
+      - {tipo: balao, quem: dario, em: "45%", ate: "99%", texto: "Daniel!", x: 800, y: 260}
+
+  - cenario: cova
+    clima: dia
+    narracao: E lá de baixo veio a resposta. O meu Deus enviou o seu anjo e fechou a boca dos leões!
+    leoes:
+      - {x: 210, y: 1620, escala: 1.2}
+      - {x: 880, y: 1640, escala: 1.25, virado: true}
+    personagens:
+      - {quem: daniel, x: 540, pose: bracos_para_cima, expressao: feliz, falando: [["30%", "95%"]]}
+    elementos:
+      - {tipo: balao, quem: daniel, em: "40%", ate: "99%", texto: "Deus fechou a boca dos leões!", x: 540, y: 620}
+
+  - cenario: palacio
+    clima: dourado
+    narracao: Daniel saiu sem um arranhão, porque confiou no seu Deus. E você, continua orando quando fica difícil?
+    personagens:
+      - {quem: daniel, x: 540, escala: 1.8, pose: apresentando, expressao: feliz}
+    elementos:
+      - {tipo: titulo, em: "55%", texto: "NÃO PARE DE ORAR", x: 540, y: 270}
+      - {tipo: nome, em: 0.5, titulo: "Daniel 6", x: 540, y: 1700}

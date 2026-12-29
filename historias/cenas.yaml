@@ -1,0 +1,110 @@
+titulo: Samuel ouve a voz de Deus
+formato: 9x16
+voz: pt-BR-AntonioNeural
+ritmo: "-5%"
+
+novos_personagens:
+  samuel: {base: kid, pele: b, cabelo: curto, cor_cabelo: "#2e1c12", camisa: "#efe6d0", calca: "#cdbb98", sapato: "#8a6038"}
+  eli: {base: dad, pele: b, cabelo: longo, cor_cabelo: "#cfcac2", camisa: "#d8cbb0", casaco: "#5a4a7a", calca: "#6a5a48", sapato: "#6a4a2c", tunica: true, barba_cheia: true, oculos: false, gravata: false}
+
+cenas:
+  - cenario: santuario
+    clima: noite
+    narracao: Era noite, e ele dormia em silêncio, quando ouviu alguém chamar o seu nome.
+    chamado: {x: 540, y: 620, em: "65%"}
+    personagens:
+      - {quem: samuel, x: 800, escala: 1.7, deitado: true}
+    elementos:
+      - {tipo: titulo, em: 0.4, texto: "QUEM ME CHAMOU?", x: 540, y: 250}
+
+  - cenario: quarto_antigo
+    clima: noite
+    narracao: Depressa, ele se levantou, foi ao quarto ao lado e perguntou ao velho. O senhor me chamou?
+    personagens:
+      - {quem: eli, x: 880, y: 1730, escala: 1.3, deitado: true}
+      - {quem: samuel, x: -100, escala: 1.5, andar: {para: 200, em: "5%", ate: "45%"}, falando: [["65%", "95%"]]}
+    elementos:
+      - {tipo: balao, quem: samuel, em: "65%", ate: "98%", texto: "O senhor me chamou?", x: 420, y: 820}
+
+  - cenario: quarto_antigo
+    clima: noite
+    narracao: O velho respondeu. Não chamei, meu filho. Volte a deitar.
+    personagens:
+      - {quem: eli, x: 730, expressao: pensativo, virado: true, falando: [["20%", "95%"]]}
+      - {quem: samuel, x: 270, escala: 1.5, expressao: surpreso}
+    elementos:
+      - {tipo: balao, quem: eli, em: "30%", ate: "98%", texto: "Não chamei. Volte a deitar.", x: 640, y: 480}
+
+  - cenario: santuario
+    clima: noite
+    narracao: Ele voltou a se deitar. Mas, pouco depois, ouviu o chamado outra vez.
+    chamado: {x: 540, y: 620, em: "55%"}
+    personagens:
+      - {quem: samuel, x: 800, escala: 1.7, deitado: true}
+
+  - cenario: quarto_antigo
+    clima: noite
+    narracao: De novo ele correu até o velho. Aqui estou, o senhor me chamou. E o velho disse. Não, não chamei.
+    personagens:
+      - {quem: eli, x: 760, expressao: preocupado, virado: true, falando: [["65%", "95%"]]}
+      - {quem: samuel, x: -100, escala: 1.5, andar: {para: 270, em: 0, ate: "25%"}, falando: [["35%", "55%"]]}
+    elementos:
+      - {tipo: balao, quem: samuel, em: "32%", ate: "60%", texto: "Aqui estou!", x: 370, y: 820}
+      - {tipo: balao, quem: eli, em: "65%", ate: "98%", texto: "Não chamei, não.", x: 660, y: 480}
+
+  - cenario: santuario
+    clima: noite
+    narracao: Então, pela terceira vez, aquela voz o chamou.
+    duracao: 4.5
+    chamado: {x: 540, y: 620, em: "35%"}
+    personagens:
+      - {quem: samuel, x: 540, escala: 1.8, expressao: surpreso}
+    elementos:
+      - {tipo: carimbo, em: "55%", texto: "3ª VEZ", x: 540, y: 300}
+
+  - cenario: quarto_antigo
+    clima: noite
+    narracao: Foi então que o velho sacerdote, Eli, entendeu. Era o Senhor quem estava chamando o menino Samuel.
+    personagens:
+      - {quem: eli, x: 730, pose: pensando, expressao: pensativo, virado: true, expressoes: [["45%", surpreso]]}
+      - {quem: samuel, x: 270, escala: 1.5}
+    elementos:
+      - {tipo: nome, em: "20%", titulo: "ELI", sub: "o sacerdote", x: 760, y: 560}
+      - {tipo: nome, em: "75%", titulo: "SAMUEL", sub: "o menino", x: 270, y: 850}
+
+  - cenario: quarto_antigo
+    clima: noite
+    narracao: Eli lhe ensinou. Vá se deitar. Se chamarem de novo, diga. Fala, Senhor, que o teu servo está ouvindo.
+    personagens:
+      - {quem: eli, x: 730, pose: apresentando, expressao: feliz, virado: true, falando: [["15%", "95%"]]}
+      - {quem: samuel, x: 270, escala: 1.5, expressao: pensativo}
+    elementos:
+      - {tipo: balao, quem: eli, em: "50%", ate: "99%", texto: "Diga: Fala, Senhor, que o teu servo ouve.", x: 620, y: 450}
+
+  - cenario: santuario
+    clima: noite
+    narracao: E o Senhor veio e chamou como das outras vezes. Samuel, Samuel!
+    chamado: {x: 540, y: 620, em: "20%"}
+    duracao: 5
+    personagens:
+      - {quem: samuel, x: 800, escala: 1.7, deitado: true}
+    elementos:
+      - {tipo: titulo, em: "70%", texto: "SAMUEL, SAMUEL!", x: 540, y: 250}
+
+  - cenario: santuario
+    clima: noite
+    narracao: E o menino respondeu. Fala, Senhor, porque o teu servo está ouvindo.
+    chamado: {x: 540, y: 620, em: 0}
+    personagens:
+      - {quem: samuel, x: 540, escala: 1.9, pose: segurando, expressao: feliz, falando: [["30%", "95%"]]}
+    elementos:
+      - {tipo: balao, quem: samuel, em: "30%", ate: "99%", texto: "Fala, Senhor!", x: 540, y: 700}
+
+  - cenario: santuario
+    clima: dourado
+    narracao: Samuel cresceu, e o Senhor estava com ele. E você, está pronto para ouvir?
+    personagens:
+      - {quem: samuel, x: 540, escala: 2.0, expressao: feliz}
+    elementos:
+      - {tipo: nome, em: 0.5, titulo: "1 Samuel 3", x: 540, y: 1680}
+      - {tipo: titulo, em: "55%", texto: "VOCÊ ESTÁ OUVINDO?", x: 540, y: 300}
